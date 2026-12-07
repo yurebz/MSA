@@ -28,26 +28,26 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand selection:text-white">
   <!-- Navbar -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-brand-dark tracking-tight text-base sm:text-lg">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white text-sm shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 font-extrabold text-brand-dark tracking-tight text-sm sm:text-lg">
+        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white text-xs sm:text-sm shadow-sm">
           MSA
         </span>
         <span class="truncate">Mercantil Nossa Senhora Aparecida</span>
       </a>
 
-      <nav aria-label="Navegação principal" class="flex items-center gap-1 sm:gap-2">
+      <nav aria-label="Navegação principal" class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
         <a href="index.html" aria-current="page"
-           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-brand text-white shadow-xs transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand text-white shadow-xs transition">
           Início
         </a>
         <a href="catalogo.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Catálogo
         </a>
         <a href="contato.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Contato
         </a>
       </nav>
@@ -57,28 +57,28 @@
   <main class="flex-1">
     <!-- Hero + História -->
     <section class="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-emerald-800 text-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 anim-hero">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-20 anim-hero">
         <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-white/15 text-emerald-50 mb-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-white/15 text-emerald-50 mb-4 sm:mb-5">
             ~16 anos servindo a comunidade
           </span>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4 sm:mb-5">
             Nossa história
           </h1>
-          <p class="text-base sm:text-lg text-emerald-50/95 leading-relaxed mb-8">
+          <p class="text-sm sm:text-lg text-emerald-50/95 leading-relaxed mb-7 sm:mb-8">
             O nosso mercadinho começou com um pequeno espaço em casa, com vendas de polpas de frutas,
             com o passar do tempo foi aprimorado com a implementação de itens de consumo básico, para
             ajudar a comunidade, já que a locomoção até a cidade se tornava distante. Existimos há
             aproximadamente 16 anos, onde ao longo dos anos fomos nos expandindo e tivemos mudança de
             local nos últimos dois anos.
           </p>
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-col sm:flex-row gap-3">
             <a href="catalogo.html"
-               class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-lg shadow-black/15 transition transform hover:-translate-y-0.5">
+               class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-lg shadow-black/15 transition transform hover:-translate-y-0.5">
               Explorar catálogo
             </a>
             <a href="contato.html"
-               class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur-xs transition">
+               class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur-xs transition">
               Fazer encomenda ou sugestão
             </a>
           </div>
@@ -87,8 +87,8 @@
     </section>
 
     <!-- Galeria do espaço -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 reveal">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8 reveal">
         <div>
           <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Nosso espaço</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Do começo simples ao novo espaço</h2>
@@ -96,7 +96,7 @@
         <p class="text-sm text-stone-600">Registros do mercantil.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <figure class="group bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 reveal">
           <div class="overflow-hidden aspect-[16/10] bg-stone-100">
             <img src="img/img1.jpg" alt="Fachada e entrada do Mercantil Nossa Senhora Aparecida"
@@ -120,11 +120,11 @@
     </section>
 
     <!-- Horário de funcionamento -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
-      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs p-6 sm:p-8">
-        <div class="mb-6">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16 reveal">
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5 sm:p-8">
+        <div class="mb-5 sm:mb-6">
           <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Atendimento</p>
-          <h2 class="text-2xl font-bold text-stone-900">Horário de funcionamento</h2>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Horário de funcionamento</h2>
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-stone-200">
@@ -132,8 +132,8 @@
             <caption class="sr-only">Horários de atendimento do Mercantil Nossa Senhora Aparecida</caption>
             <thead>
               <tr class="bg-stone-100/90 text-stone-700 text-xs uppercase tracking-wider">
-                <th scope="col" class="py-3.5 px-4 font-bold">Dia</th>
-                <th scope="col" class="py-3.5 px-4 font-bold">Horário</th>
+                <th scope="col" class="py-3 sm:py-3.5 px-4 font-bold">Dia</th>
+                <th scope="col" class="py-3 sm:py-3.5 px-4 font-bold">Horário</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-200 text-sm">
@@ -173,7 +173,7 @@
   </main>
 
   <footer class="bg-stone-900 text-stone-300 py-6 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-sm">
       <span class="font-semibold text-white">Mercantil Nossa Senhora Aparecida</span>
       <span>Yure Barrozo da Silva — ADS S2 — 2026</span>
     </div>
