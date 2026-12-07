@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercantil Nossa Senhora Aparecida — Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: "#1b5e3a",
+              dark: "#113d25",
+              light: "#e8f3ec",
+              accent: "#d9822b"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand selection:text-white">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-brand-dark tracking-tight text-base sm:text-lg">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white text-sm shadow-sm">
+          MSA
+        </span>
+        <span class="truncate">Mercantil Nossa Senhora Aparecida</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="flex items-center gap-1 sm:gap-2">
+        <a href="index.html" aria-current="page"
+           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-brand text-white shadow-xs transition">
+          Início
+        </a>
+        <a href="catalogo.html"
+           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+          Catálogo
+        </a>
+        <a href="contato.html"
+           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+          Contato
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero + História -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-emerald-800 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 anim-hero">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-white/15 text-emerald-50 mb-5">
+            ~16 anos servindo a comunidade
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+            Nossa história
+          </h1>
+          <p class="text-base sm:text-lg text-emerald-50/95 leading-relaxed mb-8">
+            O nosso mercadinho começou com um pequeno espaço em casa, com vendas de polpas de frutas,
+            com o passar do tempo foi aprimorado com a implementação de itens de consumo básico, para
+            ajudar a comunidade, já que a locomoção até a cidade se tornava distante. Existimos há
+            aproximadamente 16 anos, onde ao longo dos anos fomos nos expandindo e tivemos mudança de
+            local nos últimos dois anos.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="catalogo.html"
+               class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-lg shadow-black/15 transition transform hover:-translate-y-0.5">
+              Explorar catálogo
+            </a>
+            <a href="contato.html"
+               class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur-xs transition">
+              Fazer encomenda ou sugestão
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria do espaço -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Nosso espaço</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Do começo simples ao novo espaço</h2>
+        </div>
+        <p class="text-sm text-stone-600">Registros do mercantil.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="group bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 reveal">
+          <div class="overflow-hidden aspect-[16/10] bg-stone-100">
+            <img src="img/img1.jpg" alt="Fachada e entrada do Mercantil Nossa Senhora Aparecida"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <figcaption class="p-4 text-sm font-medium text-stone-700">
+            Frente do mercantil e entrada do estabelecimento
+          </figcaption>
+        </figure>
+
+        <figure class="group bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 reveal">
+          <div class="overflow-hidden aspect-[16/10] bg-stone-100">
+            <img src="img/img2.jpg" alt="Interior do Mercantil Nossa Senhora Aparecida"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <figcaption class="p-4 text-sm font-medium text-stone-700">
+            Interior do mercantil
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Horário de funcionamento -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs p-6 sm:p-8">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Atendimento</p>
+          <h2 class="text-2xl font-bold text-stone-900">Horário de funcionamento</h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="w-full text-left border-collapse">
+            <caption class="sr-only">Horários de atendimento do Mercantil Nossa Senhora Aparecida</caption>
+            <thead>
+              <tr class="bg-stone-100/90 text-stone-700 text-xs uppercase tracking-wider">
+                <th scope="col" class="py-3.5 px-4 font-bold">Dia</th>
+                <th scope="col" class="py-3.5 px-4 font-bold">Horário</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 text-sm">
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Segunda</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Terça</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Quarta</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Quinta</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Sexta</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-brand-light/40 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Sábado</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 19:00</td>
+              </tr>
+              <tr class="hover:bg-amber-50/60 transition-colors">
+                <td class="py-3 px-4 font-semibold text-stone-800">Domingo</td>
+                <td class="py-3 px-4 text-stone-700">07:00 às 18:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-300 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+      <span class="font-semibold text-white">Mercantil Nossa Senhora Aparecida</span>
+      <span>Yure Barrozo da Silva — ADS S2 — 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
