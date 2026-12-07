@@ -16,7 +16,42 @@ function formatarMoeda(valor) {
   });
 }
 
+function destacarDiaAtual() {
+  const tabela = document.getElementById("tabela-horarios");
+  if (!tabela) return;
+
+  const diaAtual = new Date().getDay(); // 0 = Domingo, 1 = Segunda, ..., 6 = Sábado
+  const linhas = tabela.querySelectorAll("tbody tr[data-dia]");
+
+  linhas.forEach((linha) => {
+    const ehHoje = Number(linha.dataset.dia) === diaAtual;
+    const celulaDia = linha.children[0];
+    const celulaHorario = linha.children[1];
+
+    if (ehHoje) {
+      linha.classList.add("bg-brand-light", "ring-1", "ring-inset", "ring-brand/25");
+      linha.setAttribute("aria-current", "date");
+
+      if (celulaDia) {
+        celulaDia.classList.remove("text-stone-800");
+        celulaDia.classList.add("text-brand-dark", "font-extrabold");
+        celulaDia.insertAdjacentHTML(
+          "beforeend",
+          ' <span class="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-brand text-white">Hoje</span>'
+        );
+      }
+
+      if (celulaHorario) {
+        celulaHorario.classList.remove("text-stone-700");
+        celulaHorario.classList.add("text-brand-dark", "font-bold");
+      }
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  destacarDiaAtual();
+
   const elementos = document.querySelectorAll(".reveal");
   if (!elementos.length) return;
 
