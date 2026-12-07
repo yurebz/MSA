@@ -29,36 +29,36 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand selection:text-white" x-data="contatoApp()">
   <!-- Navbar -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-brand-dark tracking-tight text-base sm:text-lg">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white text-sm shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 font-extrabold text-brand-dark tracking-tight text-sm sm:text-lg">
+        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white text-xs sm:text-sm shadow-sm">
           MSA
         </span>
         <span class="truncate">Mercantil Nossa Senhora Aparecida</span>
       </a>
 
-      <nav aria-label="Navegação principal" class="flex items-center gap-1 sm:gap-2">
+      <nav aria-label="Navegação principal" class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
         <a href="index.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Início
         </a>
         <a href="catalogo.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Catálogo
         </a>
         <a href="contato.html" aria-current="page"
-           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-brand text-white shadow-xs transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand text-white shadow-xs transition">
           Contato
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 anim-hero">
-    <div class="mb-8">
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 anim-hero">
+    <div class="mb-6 sm:mb-8">
       <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Fale conosco</p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-2">Contato</h1>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-2">Contato</h1>
       <p class="text-sm sm:text-base text-stone-600">
         Envie uma encomenda ou sugestão para o Mercantil Nossa Senhora Aparecida.
       </p>
@@ -67,9 +67,9 @@
     <form id="form-contato"
           @submit.prevent="enviarFormulario()"
           novalidate
-          class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm">
-      <fieldset class="space-y-5">
-        <legend class="text-lg font-bold text-stone-900 mb-2">Envie uma encomenda ou sugestão</legend>
+          class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-8 shadow-sm">
+      <fieldset class="space-y-4 sm:space-y-5">
+        <legend class="text-base sm:text-lg font-bold text-stone-900 mb-2">Envie uma encomenda ou sugestão</legend>
 
         <div>
           <label for="nome" class="block text-sm font-semibold text-stone-800 mb-1.5">Nome</label>
@@ -79,11 +79,11 @@
                  x-model="form.nome"
                  placeholder="Seu nome completo"
                  :class="erros.nome ? 'border-red-500 bg-red-50/60 focus:border-red-500 focus:ring-red-200' : 'border-stone-300 bg-stone-50/50 focus:bg-white focus:border-brand focus:ring-brand/20'"
-                 class="w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
+                 class="w-full rounded-xl border px-4 py-2.5 text-base sm:text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
           <small x-show="erros.nome" x-transition id="erro-nome" class="block mt-1.5 text-xs font-semibold text-red-600" x-text="erros.nome"></small>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
             <label for="email" class="block text-sm font-semibold text-stone-800 mb-1.5">Email</label>
             <input type="email"
@@ -92,7 +92,7 @@
                    x-model="form.email"
                    placeholder="voce@exemplo.com"
                    :class="erros.email ? 'border-red-500 bg-red-50/60 focus:border-red-500 focus:ring-red-200' : 'border-stone-300 bg-stone-50/50 focus:bg-white focus:border-brand focus:ring-brand/20'"
-                   class="w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
+                   class="w-full rounded-xl border px-4 py-2.5 text-base sm:text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
             <small x-show="erros.email" x-transition id="erro-email" class="block mt-1.5 text-xs font-semibold text-red-600" x-text="erros.email"></small>
           </div>
 
@@ -104,7 +104,7 @@
                    x-model="form.telefone"
                    placeholder="85999999999"
                    :class="erros.telefone ? 'border-red-500 bg-red-50/60 focus:border-red-500 focus:ring-red-200' : 'border-stone-300 bg-stone-50/50 focus:bg-white focus:border-brand focus:ring-brand/20'"
-                   class="w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
+                   class="w-full rounded-xl border px-4 py-2.5 text-base sm:text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
             <small x-show="erros.telefone" x-transition id="erro-telefone" class="block mt-1.5 text-xs font-semibold text-red-600" x-text="erros.telefone"></small>
           </div>
         </div>
@@ -115,7 +115,7 @@
                   name="tipo"
                   x-model="form.tipo"
                   :class="erros.tipo ? 'border-red-500 bg-red-50/60 focus:border-red-500 focus:ring-red-200' : 'border-stone-300 bg-stone-50/50 focus:bg-white focus:border-brand focus:ring-brand/20'"
-                  class="w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
+                  class="w-full rounded-xl border px-4 py-2.5 text-base sm:text-sm text-stone-900 focus:outline-none focus:ring-2 transition">
             <option value="">Selecione</option>
             <option value="encomenda">Encomenda</option>
             <option value="sugestao">Sugestão</option>
@@ -134,7 +134,7 @@
                     x-model="form.mensagem"
                     placeholder="Escreva sua encomenda ou sugestão (mínimo 20 caracteres)..."
                     :class="erros.mensagem ? 'border-red-500 bg-red-50/60 focus:border-red-500 focus:ring-red-200' : 'border-stone-300 bg-stone-50/50 focus:bg-white focus:border-brand focus:ring-brand/20'"
-                    class="w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 transition"></textarea>
+                    class="w-full rounded-xl border px-4 py-2.5 text-base sm:text-sm text-stone-900 focus:outline-none focus:ring-2 transition"></textarea>
           <small x-show="erros.mensagem" x-transition id="erro-mensagem" class="block mt-1.5 text-xs font-semibold text-red-600" x-text="erros.mensagem"></small>
         </div>
 
@@ -158,7 +158,7 @@
   </main>
 
   <footer class="bg-stone-900 text-stone-300 py-6 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-sm">
       <span class="font-semibold text-white">Mercantil Nossa Senhora Aparecida</span>
       <span>Yure Barrozo da Silva — ADS S2 — 2026</span>
     </div>
