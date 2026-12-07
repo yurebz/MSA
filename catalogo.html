@@ -28,55 +28,55 @@
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand selection:text-white" x-data="catalogoApp()">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-brand-dark tracking-tight text-base sm:text-lg">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white text-sm shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 font-extrabold text-brand-dark tracking-tight text-sm sm:text-lg">
+        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white text-xs sm:text-sm shadow-sm">
           MSA
         </span>
         <span class="truncate">Mercantil Nossa Senhora Aparecida</span>
       </a>
 
-      <nav aria-label="Navegação principal" class="flex items-center gap-1 sm:gap-2">
+      <nav aria-label="Navegação principal" class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
         <a href="index.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Início
         </a>
         <a href="catalogo.html" aria-current="page"
-           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-brand text-white shadow-xs transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand text-white shadow-xs transition">
           Catálogo
         </a>
         <a href="contato.html"
-           class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
+           class="text-center px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-brand-dark transition">
           Contato
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 anim-hero">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 pb-24 lg:pb-10 anim-hero">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
       <div>
         <p class="text-xs font-bold uppercase tracking-wider text-brand mb-1">Itens disponíveis</p>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Catálogo</h1>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Catálogo</h1>
       </div>
       <p id="contador-itens"
-         class="text-sm font-medium text-stone-600 bg-white px-4 py-2 rounded-full border border-stone-200 shadow-2xs"
+         class="self-start sm:self-auto text-xs sm:text-sm font-medium text-stone-600 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 shadow-2xs"
          x-text="`Mostrando ${produtosFiltrados.length} de ${produtos.length} itens`">
       </p>
     </div>
 
     <section aria-label="Filtros e busca"
-             class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-xs mb-8">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Categorias">
+             class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-6 shadow-xs mb-6 sm:mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 no-scrollbar" role="group" aria-label="Categorias">
           <template x-for="cat in categorias" :key="cat">
             <button type="button"
                     @click="categoriaAtiva = cat"
                     :class="categoriaAtiva === cat
                       ? 'bg-brand text-white shadow-sm ring-2 ring-brand/20'
                       : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80'"
-                    class="btn-filtro px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer"
+                    class="btn-filtro shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer"
                     x-text="cat">
             </button>
           </template>
@@ -88,7 +88,7 @@
                  id="busca-catalogo"
                  x-model="busca"
                  placeholder="Buscar por nome..."
-                 class="w-full rounded-xl border border-stone-300 bg-stone-50/60 focus:bg-white px-4 py-2.5 pr-9 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition">
+                 class="w-full rounded-xl border border-stone-300 bg-stone-50/60 focus:bg-white px-4 py-2.5 pr-9 text-base sm:text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition">
           <button type="button"
                   x-show="busca.length > 0"
                   @click="busca = ''"
@@ -105,7 +105,7 @@
         <div id="mensagem-sem-resultados"
              x-show="produtosFiltrados.length === 0"
              x-transition
-             class="bg-white rounded-2xl border border-dashed border-stone-300 p-10 text-center anim-pop">
+             class="bg-white rounded-2xl border border-dashed border-stone-300 p-8 sm:p-10 text-center anim-pop">
           <p class="text-base font-semibold text-stone-800 mb-2">Nenhum produto encontrado</p>
           <p class="text-sm text-stone-500 mb-5">Tente outro termo na busca ou volte para a categoria Todos.</p>
           <button type="button"
@@ -115,28 +115,28 @@
           </button>
         </div>
 
-        <div id="cards-catalogo" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div id="cards-catalogo" class="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
           <template x-for="produto in produtosFiltrados" :key="produto.id">
             <article class="card card-produto bg-white rounded-2xl border border-stone-200/90 overflow-hidden flex flex-col shadow-xs anim-pop">
               <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
                 <img :src="produto.imagem"
                      :alt="produto.nome"
                      class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-stone-800 shadow-2xs"
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-stone-800 shadow-2xs max-w-[85%] truncate"
                       x-text="produto.categoria">
                 </span>
               </div>
 
-              <div class="p-4 flex-1 flex flex-col">
-                <h2 class="font-bold text-stone-900 text-base mb-1" x-text="produto.nome"></h2>
-                <p class="text-lg font-extrabold text-brand mb-4" x-text="formatarMoeda(produto.preco)"></p>
+              <div class="p-3 sm:p-4 flex-1 flex flex-col">
+                <h2 class="font-bold text-stone-900 text-sm sm:text-base leading-snug mb-1" x-text="produto.nome"></h2>
+                <p class="text-base sm:text-lg font-extrabold text-brand mb-3 sm:mb-4" x-text="formatarMoeda(produto.preco)"></p>
 
                 <button type="button"
                         @click="adicionarInteresse(produto)"
                         :class="ultimoAdicionadoId === produto.id
                           ? 'bg-emerald-600 text-white scale-[0.99]'
                           : 'bg-brand-dark hover:bg-brand text-white'"
-                        class="mt-auto w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-2">
+                        class="mt-auto w-full py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5">
                   <span x-text="ultimoAdicionadoId === produto.id ? '✓ Adicionado!' : 'Tenho interesse'"></span>
                 </button>
               </div>
@@ -147,7 +147,7 @@
 
       <aside id="lista-interesse"
              aria-label="Lista de interesse"
-             class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm">
+             class="lg:col-span-4 lg:sticky lg:top-24 scroll-mt-24 bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
         <div class="flex items-center justify-between gap-2 pb-4 border-b border-stone-100">
           <h2 class="text-lg font-extrabold text-stone-900">Lista de interesse</h2>
           <button type="button"
@@ -194,6 +194,18 @@
           Finalizar lista de interesse
         </button>
       </aside>
+    </div>
+
+    <div x-show="interesses.length > 0"
+         x-transition
+         class="fixed bottom-4 inset-x-4 z-20 lg:hidden">
+      <a href="#lista-interesse"
+         class="flex items-center justify-between gap-3 bg-brand-dark text-white px-4 py-3 rounded-2xl shadow-xl shadow-stone-950/25 border border-white/10">
+        <span class="text-xs font-semibold">
+          Lista de interesse (<strong x-text="interesses.length"></strong>)
+        </span>
+        <span class="text-sm font-extrabold" x-text="formatarMoeda(totalInteresse)"></span>
+      </a>
     </div>
 
     <div x-show="resumoFinalizado"
@@ -255,7 +267,7 @@
   </main>
 
   <footer class="bg-stone-900 text-stone-300 py-6 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-sm">
       <span class="font-semibold text-white">Mercantil Nossa Senhora Aparecida</span>
       <span>Yure Barrozo da Silva — ADS S2 — 2026</span>
     </div>
